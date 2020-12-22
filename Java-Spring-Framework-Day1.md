@@ -75,3 +75,103 @@ System.out.println(service.getService());
 	<property name="age" value="${user.age}" />
 	<property name="address" value="${user.address}" />
  </bean>
+
+
+- Collection
+https://docs.spring.io/spring-framework/docs/4.3.30.RELEASE/spring-framework-reference/htmlsingle/ 참고
+
+1. list
+<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catList">
+			<list>	<!-- list 구조는 순서가 있고 중복이 허용되므로 똑같은 빈을 여러번 사용가능 -->
+				<ref bean="cat01" />
+				<ref bean="cat02" />
+				<ref bean="cat01" />
+			</list>
+		</property>
+	</bean>
+
+ . util namespace로 구조로 만들어서 사용할 수 있다.
+<util:list id="cats">
+		<ref bean="cat01" />
+		<ref bean="cat02" />
+		<ref bean="cat01" />
+	</util:list>
+<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catList" ref="cats" />
+	</bean>
+
+2. set
+<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catSet">
+			<set>	<!-- Set 구조는 순서 없고 중복이 허용 안되므로 똑같은 빈을 여러번 사용 불가능 -->
+				<ref bean="cat01" />
+				<ref bean="cat02" />
+				<ref bean="cat01" /> <!-- 얜 안나옴 -->
+			</set>
+		</property>
+	</bean>
+
+ . util namespace로 구조로 만들어서 사용할 수 있다.
+<util:set id="cats">
+		<ref bean="cat01" />
+		<ref bean="cat02" />
+		<ref bean="cat01" /> <!-- 안나옴 -->
+	</util:set>
+<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catList" ref="cats" />
+	</bean>
+
+3. map : key:value 구조
+<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catMap">
+			<map>
+				<entry key="pet01" value-ref="cat01" />
+				<entry key="pet02" value-ref="cat02" />
+			</map>
+		</property>
+	</bean>
+
+ . util namespace로 구조로 만들어서 사용할 수 있다.
+<util:map id="cats">
+		<entry key="pet01" value-ref="cat01" />
+		<entry key="pet02" value-ref="cat02" />
+	</util:map>
+	<bean id="p01" class="com.dto.Person">
+		<property name="username" value="김은별" />
+		<property name="userage" value="29" />
+		<property name="catMap" ref="cats" />
+	</bean>
+
+4. properties : key:value 구조인데, value가 문자열이여야 함.
+<property name="phones">
+			<props>
+				<prop key="phone01">010-4845-9908</prop>
+				<prop key="phone02">010-5895-3425</prop>
+			</props>
+		</property>
+
+ . util namespace로 구조로 만들어서 사용할 수 있다.
+<util:properties id="phone">
+		<prop key="phone01">010-4845-9908</prop>
+		<prop key="phone02">010-5895-3425</prop>
+	</util:properties>
+
+ . 외부파일에서 불러오기 가능
+<util:properties id="phone" location="phones.properties" />
+...
+<property name="phones" ref="phone" />
+
+[phones.properties]
+phone01=010-4845-9908
+phone02=010-5895-3425
