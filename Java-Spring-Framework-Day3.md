@@ -1,7 +1,9 @@
 - Spring MVC 아키텍처
 
 M (Model) : data
+
 V (View) : .jsp
+
 C (Controller) : Controller 클래스
 
 1. client가 서버 url로 접근함 (Dispatcher Servlet)
