@@ -1,4 +1,4 @@
-Spring MVC 아키텍처
+- Spring MVC 아키텍처
 
 1. client가 서버 url로 접근함 (Dispatcher Servlet)
 2. client가 요청한 작업을 HandlerMapping이 url로 분석하고 그 결과를 return한다.
