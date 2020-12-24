@@ -1,5 +1,9 @@
 - Spring MVC 아키텍처
 
+M (Model) : data
+V (View) : .jsp
+C (Controller) : Controller 클래스
+
 1. client가 서버 url로 접근함 (Dispatcher Servlet)
 2. client가 요청한 작업을 HandlerMapping이 url로 분석하고 그 결과를 return한다.
 3. client가 요청한 작업에 대해 실행할 메서드를 Controller에 요청.
